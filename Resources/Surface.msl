@@ -1,0 +1,135 @@
+#include <metal_stdlib>
+using namespace metal;
+struct Vertex { packed_float3 p; packed_float3 n; packed_float3 color; float metal; };
+struct Frame {
+    float4x4 vp, inverseVP, shadow;
+    float4 eye, sun, center, goal;
+};
+struct Object { float4x4 model; float4 options; };
+struct Raster {
+    float4 p [[position]];
+    float3 world, normal;
+    float4 color;
+    float kind [[flat]];
+};
+vertex float4 shadowVS(uint id [[vertex_id]], constant Frame& f [[buffer(1)]], constant Object& o [[buffer(2)]], device const Vertex* v [[buffer(0)]]) {
+    return f.shadow*o.model*float4(v[id].p,1);
+}
+vertex Raster sceneVS(uint id [[vertex_id]], constant Frame& f [[buffer(1)]], constant Object& o [[buffer(2)]], device const Vertex* v [[buffer(0)]]) {
+    Vertex pt=v[id];
+    float4 p=o.model*float4(pt.p,1);
+    Raster r;
+    r.p=f.vp*p;
+    r.world=p.xyz;
+    r.normal=(o.model*float4(pt.n,0)).xyz;
+    r.color=float4(pt.color,pt.metal);
+    r.kind=o.options.x;
+    return r;
+}
+constexpr sampler linearRepeat(coord::normalized, address::repeat, filter::linear, mip_filter::linear, max_anisotropy(4));
+constexpr sampler clampLinear(coord::normalized,address::clamp_to_edge,filter::linear,mip_filter::linear);
+constexpr sampler pcf(coord::normalized, address::clamp_to_edge, filter::linear, compare_func::less_equal);
+float visibility(float3 world, float3 normal, constant Frame& f, depth2d<float> shadow) {
+    float3 st=(f.shadow*float4(world+normal*.012,1)).xyz;
+    float2 uv=st.xy*float2(.5,-.5)+.5;
+    float m=max(abs(st.x),abs(st.y));
+    if (m>=1.) return 1.;
+    float a=shadow.sample_compare(pcf,uv,st.z-.00013);
+    return mix(a,1.,smoothstep(.93,1.,m));
+}
+float3 earthAt(float3 dir, texture2d<float> earth) {
+    float3 center=normalize(float3(.933,.161,.360));
+    float3 right=normalize(cross(center,float3(0,1,0)));
+    float3 top=cross(right,center);
+    float2 uv=float2(dot(dir,right),dot(dir,top))/.036;
+    float r=length(uv);
+    if (dot(dir,center)<.97 || r>1.28) return 0;
+    float3 glow=float3(.12,.30,.56)*exp(-abs(r-1.)*20.);
+    if (r>1.0) return glow;
+    float3 N=float3(uv,sqrt(max(0.,1.-r*r)));
+    float3 q=normalize(float3(N.x+.14*N.z,N.y,N.z-.14*N.x));
+    float2 mapUV=float2(.625,.5)+float2(.116,-.154)*q.xy;
+    float3 c=earth.sample(clampLinear,mapUV,level(1)).rgb;
+    c=mix(c,float3(.41,.67,1.),.13+.54*pow(1.-N.z,3.));
+    float lum=dot(N,normalize(float3(-.80,.45,.43)));
+    return (c*1.24*pow(saturate(lum),.28)+glow)*smoothstep(-.08,.08,lum) + glow*.3;
+}
+struct Sky { float4 p [[position]]; float3 ray; };
+vertex Sky skyVS(uint id [[vertex_id]],constant Frame& f [[buffer(1)]]) {
+    float2 q=float2(id==1?3.:-1.,id==2?3.:-1.);
+    float4 r=f.inverseVP*float4(q,.5,1);
+    return {float4(q,0.,1.),r.xyz-f.eye.xyz*r.w};
+}
+fragment float4 skyFS(Sky in [[stage_in]],texture2d<float> earth [[texture(2)]],constant Frame& f [[buffer(1)]]) {
+    float3 ray=normalize(in.ray);
+    float3 col=float3(.005,.008,.014)+earthAt(ray,earth);
+    float d=length(ray-f.sun.xyz);
+    col+=float3(1,.958,.86)*(.033/(d+.015)*.22+1.-smoothstep(.007,.009,d));
+    return float4(pow(saturate(col),2.2),1);
+}
+fragment float4 sceneFS(Raster in [[stage_in]],constant Frame& f [[buffer(1)]],depth2d<float> shadow [[texture(0)]], texture2d<float> dust [[texture(1)]]) {
+    const float3 L=f.sun.xyz;
+    const float3 V=normalize(f.eye.xyz-in.world);
+    float3 n=normalize(in.normal);
+    float2 uv=in.world.xz;
+    float dist=distance(f.eye.xyz,in.world);
+    float3 albedo=in.color.xyz;
+    float metal=in.color.w;
+    bool terrain=in.kind==1. || in.kind==3.;
+    float ao=1.;
+    float3 color;
+    if (terrain) {
+        float2 offset=float2(.172,.528);
+        float4 detail=dust.sample(linearRepeat,uv/5.74);
+        float4 grain=dust.sample(linearRepeat,(uv.yx+offset)/1.76);
+        float4 mid=dust.sample(linearRepeat,uv/28.);
+        float4 hills=dust.sample(linearRepeat,uv/143.);
+        float2 bump=(detail.xy-.5)*.47+(grain.yx-.5)*.29+(mid.xy-.5)*.32+(hills.xy-.5)*.19;
+        n=normalize(n+float3(bump.x,0,bump.y));
+        float soil=.533+(detail.z-.5)*.50+(grain.z-.5)*.32+(mid.z-.5)*.40+(hills.z-.5)*.52;
+        soil*=1.+.11*(grain.w-.5);
+        albedo=float3(1.,.986,.962)*soil;
+        float2 s=uv-f.center.xz;
+        ao*=1.-.56*exp(-dot(s,s)*.92);
+        ao*=1.-.5*exp(-length_squared(uv-float2(11.,20.))*.13);
+        if (in.kind==3.) {
+            float tread=fract(in.color.g*9.+.71*abs(in.color.r));
+            albedo*=.61+.26*smoothstep(.18,.45,tread);
+        }
+    } else if (in.kind==2.) {
+        float4 g=dust.sample(linearRepeat,in.world.xz*1.4+in.world.y*.72);
+        n=normalize(n+float3(g.xy-.5,g.z-.5)*.63);
+        albedo*=.87+g.w*.29;
+    }
+    float nl=dot(n,L);
+    float vis=visibility(in.world,normalize(in.normal),f,shadow);
+    float direct=vis*max(0.,nl);
+    if (terrain || in.kind==2.) {
+        // Diffuse regolith with a mild opposition surge and sharp airless shadows.
+        float phase=pow(max(0.,dot(V,L)),8.);
+        float shade=sqrt(.031+direct*(1.62+.72*phase));
+        color=albedo*shade*ao;
+        color=mix(color,float3(.32,.32,.34),.105*smoothstep(80.,470.,dist));
+        if (f.goal.w>0) {
+            float ri=abs(distance(uv,f.goal.xz)-3.6);
+            color=mix(color,float3(1.,.59,.185),.86*(1.-smoothstep(.04,.095,ri)));
+        }
+    } else {
+        float3 H=normalize(V+L);
+        float fresnel=pow(1.-saturate(dot(n,V)),4.);
+        float spec=pow(saturate(dot(n,H)),mix(18.,75.,min(metal,1.)));
+        float3 R=reflect(-V,n);
+        float mirror=1.-smoothstep(.04,.14,R.y);
+        float light=sqrt(.095+.05*(1.-n.y)+direct*1.06);
+        float3 sky=float3(.70,.74,.81);
+        color=albedo*light*mix(sky,float3(1,.986,.95),saturate(direct*3.));
+        color+=vis*spec*(.11+.61*metal)*(.2+.8*max(0.,nl));
+        color+=albedo*metal*(.22*mirror+.24*fresnel);
+        if (metal>1.2) {
+            float r=R.y+.03*sin(R.x*16.)+.015*sin(R.z*43.);
+            color=float3(1.,.68,.28)*(.09+(.62+.14*sin(R.x*37.)*sin(R.z*32.)+.16*r)*(1.-smoothstep(.10,.134,r))+.32*fresnel);
+            color+=pow(saturate(dot(R,L)),55.)*1.4;
+        }
+    }
+    return float4(pow(saturate(color),2.2),1);
+}

@@ -1,0 +1,416 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02C1D902F70C77C7440D1A81 /* Earth.png in Resources */ = {isa = PBXBuildFile; fileRef = DC60B2DF53BDBB7075A5271D /* Earth.png */; };
+		16A3545DC94CA880640E5646 /* Immersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 240DA6A3DD9BBFCEE503B624 /* Immersion.swift */; };
+		1E3FA353C3ACF8BCB2622D87 /* Rover.bin in Resources */ = {isa = PBXBuildFile; fileRef = 9C5305E4B40131D20EDD9CB3 /* Rover.bin */; };
+		30B817B7625CB23A571B53BA /* Falcon.bin in Resources */ = {isa = PBXBuildFile; fileRef = F1ABE8D470A339B6382883A7 /* Falcon.bin */; };
+		52BB7C69D35FEF6B1C8B1774 /* Dust.raw in Resources */ = {isa = PBXBuildFile; fileRef = DC7DA40220A1CC0B0A8282B9 /* Dust.raw */; };
+		61847E782AE20A95C4149D9D /* Driver.bin in Resources */ = {isa = PBXBuildFile; fileRef = C61576F11F162ADAD99E25B0 /* Driver.bin */; };
+		75F14B12C785F31C4DACE323 /* WheelRL.bin in Resources */ = {isa = PBXBuildFile; fileRef = D87C70EE9BCBAC185E41F661 /* WheelRL.bin */; };
+		938540B73F5B2C8AF37A620A /* Height.raw in Resources */ = {isa = PBXBuildFile; fileRef = 827F6C47E8D6BAE258A191DF /* Height.raw */; };
+		97F4535DE23A93EF23C5D911 /* Drive.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB6766B769380C199AB30CD /* Drive.swift */; };
+		9BB76151FAABF248FA0602AF /* WheelFL.bin in Resources */ = {isa = PBXBuildFile; fileRef = 127DA6AF6ECF0263BBFC0973 /* WheelFL.bin */; };
+		ADA6FA438BE65CC6A96BE719 /* Surface.msl in Resources */ = {isa = PBXBuildFile; fileRef = C34E1E852967F07B52A8FC20 /* Surface.msl */; };
+		B3E6D09F36AE1A1BDD46E401 /* Basalt.bin in Resources */ = {isa = PBXBuildFile; fileRef = C3013AA92576DC8226CB0E1F /* Basalt.bin */; };
+		BE04ABEF9D0E4871CC020EA8 /* WheelRR.bin in Resources */ = {isa = PBXBuildFile; fileRef = 8EB118132DC8824E0F9B186B /* WheelRR.bin */; };
+		C7CCED225B26AC4CE24D71D5 /* HadleyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F2D7B49E1AADA03158F211 /* HadleyApp.swift */; };
+		CE0B413C2FDE3FF1406C3389 /* Range.raw in Resources */ = {isa = PBXBuildFile; fileRef = 6DB938397E1072320F3BC300 /* Range.raw */; };
+		E0E2858A2963F1D146F6B194 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 685F54ED164A57EBB6F5F08C /* Renderer.swift */; };
+		FC0D98BFD68C805BA53DF8D7 /* WheelFR.bin in Resources */ = {isa = PBXBuildFile; fileRef = 2393DF130F74B283FE1915CD /* WheelFR.bin */; };
+		FC8893E0C4E8EC52ECE7EF80 /* World.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BCD31DCD8F4FD5DE39C2DEE /* World.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		127DA6AF6ECF0263BBFC0973 /* WheelFL.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = WheelFL.bin; sourceTree = "<group>"; };
+		1BCD31DCD8F4FD5DE39C2DEE /* World.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = World.swift; sourceTree = "<group>"; };
+		2393DF130F74B283FE1915CD /* WheelFR.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = WheelFR.bin; sourceTree = "<group>"; };
+		240DA6A3DD9BBFCEE503B624 /* Immersion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Immersion.swift; sourceTree = "<group>"; };
+		3D6D0B79CC8D33E96E76076E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		685F54ED164A57EBB6F5F08C /* Renderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
+		6DB938397E1072320F3BC300 /* Range.raw */ = {isa = PBXFileReference; includeInIndex = 1; path = Range.raw; sourceTree = "<group>"; };
+		827F6C47E8D6BAE258A191DF /* Height.raw */ = {isa = PBXFileReference; includeInIndex = 1; path = Height.raw; sourceTree = "<group>"; };
+		8EB118132DC8824E0F9B186B /* WheelRR.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = WheelRR.bin; sourceTree = "<group>"; };
+		9C5305E4B40131D20EDD9CB3 /* Rover.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = Rover.bin; sourceTree = "<group>"; };
+		9D89A3D5245B00B864E47F3A /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A9002AB8E464375CF2E8F98A /* Hadley.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hadley.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C3013AA92576DC8226CB0E1F /* Basalt.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = Basalt.bin; sourceTree = "<group>"; };
+		C34E1E852967F07B52A8FC20 /* Surface.msl */ = {isa = PBXFileReference; includeInIndex = 1; path = Surface.msl; sourceTree = "<group>"; };
+		C61576F11F162ADAD99E25B0 /* Driver.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = Driver.bin; sourceTree = "<group>"; };
+		CDB6766B769380C199AB30CD /* Drive.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Drive.swift; sourceTree = "<group>"; };
+		D87C70EE9BCBAC185E41F661 /* WheelRL.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = WheelRL.bin; sourceTree = "<group>"; };
+		DC60B2DF53BDBB7075A5271D /* Earth.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = Earth.png; sourceTree = "<group>"; };
+		DC7DA40220A1CC0B0A8282B9 /* Dust.raw */ = {isa = PBXFileReference; includeInIndex = 1; path = Dust.raw; sourceTree = "<group>"; };
+		E7F2D7B49E1AADA03158F211 /* HadleyApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HadleyApp.swift; sourceTree = "<group>"; };
+		F1ABE8D470A339B6382883A7 /* Falcon.bin */ = {isa = PBXFileReference; includeInIndex = 1; path = Falcon.bin; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8610B13FEDCDD72F59E325EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7468783882599842AF4BCD69 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CA75419139642B37D1D2353F /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		99320D70C0A52448F7056073 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A9002AB8E464375CF2E8F98A /* Hadley.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CA75419139642B37D1D2353F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3D6D0B79CC8D33E96E76076E /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		DB19135773A9BE115E950660 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C3013AA92576DC8226CB0E1F /* Basalt.bin */,
+				C61576F11F162ADAD99E25B0 /* Driver.bin */,
+				DC7DA40220A1CC0B0A8282B9 /* Dust.raw */,
+				DC60B2DF53BDBB7075A5271D /* Earth.png */,
+				F1ABE8D470A339B6382883A7 /* Falcon.bin */,
+				827F6C47E8D6BAE258A191DF /* Height.raw */,
+				6DB938397E1072320F3BC300 /* Range.raw */,
+				9C5305E4B40131D20EDD9CB3 /* Rover.bin */,
+				C34E1E852967F07B52A8FC20 /* Surface.msl */,
+				127DA6AF6ECF0263BBFC0973 /* WheelFL.bin */,
+				2393DF130F74B283FE1915CD /* WheelFR.bin */,
+				D87C70EE9BCBAC185E41F661 /* WheelRL.bin */,
+				8EB118132DC8824E0F9B186B /* WheelRR.bin */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F41BFBF331306FDF843870F8 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				CDB6766B769380C199AB30CD /* Drive.swift */,
+				E7F2D7B49E1AADA03158F211 /* HadleyApp.swift */,
+				240DA6A3DD9BBFCEE503B624 /* Immersion.swift */,
+				685F54ED164A57EBB6F5F08C /* Renderer.swift */,
+				1BCD31DCD8F4FD5DE39C2DEE /* World.swift */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		F8E49A048C8401358ECA6310 = {
+			isa = PBXGroup;
+			children = (
+				99320D70C0A52448F7056073 /* Products */,
+				7468783882599842AF4BCD69 /* Frameworks */,
+				F41BFBF331306FDF843870F8 /* Sources */,
+				DB19135773A9BE115E950660 /* Resources */,
+				9D89A3D5245B00B864E47F3A /* Info.plist */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6B475D7EF980F930543C6990 /* Hadley */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0B8CD5B2C075761EF037B33F /* Build configuration list for PBXNativeTarget "Hadley" */;
+			buildPhases = (
+				2BD974B90A6621F3C30C3D82 /* Sources */,
+				8610B13FEDCDD72F59E325EB /* Frameworks */,
+				4715B198E57052647D1EEAA0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Hadley;
+			productName = Hadley;
+			productReference = A9002AB8E464375CF2E8F98A /* Hadley.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5E0FECBAB55E7F58AAE5C3FB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = AA9A1494308CAFB20677069A /* Build configuration list for PBXProject "Hadley" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F8E49A048C8401358ECA6310;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 99320D70C0A52448F7056073 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6B475D7EF980F930543C6990 /* Hadley */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4715B198E57052647D1EEAA0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3E6D09F36AE1A1BDD46E401 /* Basalt.bin in Resources */,
+				61847E782AE20A95C4149D9D /* Driver.bin in Resources */,
+				52BB7C69D35FEF6B1C8B1774 /* Dust.raw in Resources */,
+				02C1D902F70C77C7440D1A81 /* Earth.png in Resources */,
+				30B817B7625CB23A571B53BA /* Falcon.bin in Resources */,
+				938540B73F5B2C8AF37A620A /* Height.raw in Resources */,
+				CE0B413C2FDE3FF1406C3389 /* Range.raw in Resources */,
+				1E3FA353C3ACF8BCB2622D87 /* Rover.bin in Resources */,
+				ADA6FA438BE65CC6A96BE719 /* Surface.msl in Resources */,
+				9BB76151FAABF248FA0602AF /* WheelFL.bin in Resources */,
+				FC0D98BFD68C805BA53DF8D7 /* WheelFR.bin in Resources */,
+				75F14B12C785F31C4DACE323 /* WheelRL.bin in Resources */,
+				BE04ABEF9D0E4871CC020EA8 /* WheelRR.bin in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2BD974B90A6621F3C30C3D82 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97F4535DE23A93EF23C5D911 /* Drive.swift in Sources */,
+				C7CCED225B26AC4CE24D71D5 /* HadleyApp.swift in Sources */,
+				16A3545DC94CA880640E5646 /* Immersion.swift in Sources */,
+				E0E2858A2963F1D146F6B194 /* Renderer.swift in Sources */,
+				FC8893E0C4E8EC52ECE7EF80 /* World.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0599093E4D9DF8A64B0E8F29 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		6C07F2D22DFDA65944881FE9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.hadley.LunarDrive;
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		7C6E2F29A104A089495DB929 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = nz.hadley.LunarDrive;
+				SDKROOT = xros;
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				VALIDATE_PRODUCT = YES;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		BBA5D2BD8C88DADAE65126B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0B8CD5B2C075761EF037B33F /* Build configuration list for PBXNativeTarget "Hadley" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C6E2F29A104A089495DB929 /* Release */,
+				6C07F2D22DFDA65944881FE9 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA9A1494308CAFB20677069A /* Build configuration list for PBXProject "Hadley" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0599093E4D9DF8A64B0E8F29 /* Debug */,
+				BBA5D2BD8C88DADAE65126B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5E0FECBAB55E7F58AAE5C3FB /* Project object */;
+}
