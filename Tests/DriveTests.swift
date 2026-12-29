@@ -15,14 +15,17 @@ struct DriveTests {
     }
 
     static func steering() {
-        var left = Drive()
-        var right = Drive()
+        let start = Drive()
+        let lateral = V2(-start.forward.y, start.forward.x)
+        var left = start
+        var right = start
         advance(&left, seconds: 2, steering: -1)
         advance(&right, seconds: 2, steering: 1)
-        precondition(left.position.x < 0 && right.position.x > 0)
-        precondition(left.heading < 0 && right.heading > 0)
-        precondition(abs(left.heading + right.heading) < 0.001)
-        precondition(abs(left.position.y - right.position.y) < 0.001)
+        precondition(dot(left.position - start.position, lateral) < 0)
+        precondition(dot(right.position - start.position, lateral) > 0)
+        precondition(left.heading < start.heading && right.heading > start.heading)
+        precondition(abs(left.heading + right.heading - 2 * start.heading) < 0.001)
+        precondition(abs(dot(left.position - right.position, start.forward)) < 0.001)
         advance(&right, seconds: 1)
         precondition(abs(right.steer) < 0.001)
 
@@ -33,10 +36,11 @@ struct DriveTests {
     }
 
     static func brakingAndReverse() {
-        var rover = Drive()
+        let start = Drive()
+        var rover = start
         advance(&rover, seconds: 5)
         precondition(abs(rover.speed * 3.6 - 16) < 0.001)
-        precondition(rover.position.y < 0 && rover.spin < 0)
+        precondition(dot(rover.position - start.position, start.forward) > 0 && rover.spin < 0)
         var reversing = rover
         advance(&reversing, seconds: 1, throttle: -1)
         precondition(reversing.speed > 0 && reversing.speed < rover.speed)
@@ -49,21 +53,22 @@ struct DriveTests {
         advance(&rover, seconds: 1, brake: true)
         precondition(rover.position == stopped.position)
         advance(&rover, seconds: 3, throttle: -1)
-        precondition(rover.position.y > stopped.position.y && rover.spin > stopped.spin)
+        precondition(dot(rover.position - stopped.position, stopped.forward) < 0)
+        precondition(rover.spin > stopped.spin)
         precondition(rover.speed < 0 && abs(rover.speed) < 16 / 3.6)
         advance(&rover, seconds: 1, throttle: -1, steering: 1)
-        precondition(rover.heading < 0)
+        precondition(rover.heading < stopped.heading)
     }
 
     static func boundaries() {
         var rover = Drive()
-        advance(&rover, seconds: 40)
-        precondition(abs(length(rover.position) - 94) < 0.001)
+        advance(&rover, seconds: 60)
+        precondition(abs(length(rover.position) - 195) < 0.001)
         precondition(rover.station == 1)
         advance(&rover, seconds: 3, throttle: -1)
-        precondition(length(rover.position) < 93)
+        precondition(length(rover.position) < 194)
 
-        let lander = V2(11, 20)
+        let lander = V2.zero
         rover.reset()
         var closest: Float = .infinity
         for _ in 0..<(60 * 14) {
@@ -80,26 +85,29 @@ struct DriveTests {
 
     static func route(fps: Int) {
         var rover = Drive()
+        precondition(rover.position == V2(26,-18) && abs(rover.bearing) < 0.001)
+        precondition(Site.route.map(\.point) == [V2(128.6,19.7), V2(-92.2,-50.6), V2(8.4,-5.3)])
         var visited: [String] = []
         // Steer toward the displayed bearing. No teleporting or setting checkpoints.
-        for _ in 0..<(fps * 90) {
+        for _ in 0..<(fps * 150) {
             let goal = rover.target
             let station = rover.station
             let steering = min(1, max(-1, rover.bearing * 2))
             rover.tick(dt: 1 / Float(fps), throttle: 1, steering: steering)
+            precondition((5.549...195.001).contains(length(rover.position)))
             if rover.station != station {
                 precondition(rover.station == station + 1 && length(rover.position - goal.point) < 4)
                 visited.append(goal.name)
             }
             if rover.complete { break }
         }
-        precondition(visited == ["Elbow Crater", "Spur Ridge", "Falcon Base"])
+        precondition(visited == ["Rover Park", "ALSEP", "Falcon"])
         precondition(rover.complete && rover.speed == 0)
         checkFrozen(rover)
         print("Route at \(fps) Hz passed, \(Int(rover.travelled)) m in \(Int(rover.elapsed)) s")
 
         rover.reset()
-        precondition(rover.position == .zero && rover.heading == 0 && rover.speed == 0)
+        precondition(rover.position == V2(26,-18) && rover.heading == 1.9229283 && rover.speed == 0)
         precondition(rover.steer == 0 && rover.spin == 0 && rover.tracks.isEmpty)
         precondition(rover.travelled == 0 && rover.elapsed == 0 && rover.station == 0)
         precondition(!rover.paused && !rover.complete)

@@ -15,8 +15,8 @@ final class Renderer {
     let device: MTLDevice
     let queue: MTLCommandQueue
     let ground = Surface()
-    private let map, earth, dust: MTLTexture
-    private let terrain, basalt, rover, driver, falcon: Mesh
+    private let map, earth, dust, orbital: MTLTexture
+    private let terrain, basalt, rover, driver, falcon, alsep, flag: Mesh
     private let wheels: [Mesh]
     private let shade, sky, sunPass: MTLRenderPipelineState
     private let test, writeShadow: MTLDepthStencilState
@@ -70,7 +70,21 @@ final class Renderer {
         falcon = Mesh(d,file:"Falcon")
         basalt = Mesh(d,file:"Basalt")
         wheels = ["FL","FR","RL","RR"].map { Mesh(d,file:"Wheel"+$0) }
-        terrain = ground.terrain(d)
+        terrain = Mesh(d,file:"Range")
+        flag = Mesh(d,file:"Flag")
+        alsep = Mesh(d,file:"Alsep")
+        let spec = MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.r16Float,width:1024,height:1024,mipmapped:true)
+        spec.usage = .shaderRead
+        let nac = d.makeTexture(descriptor:spec)!
+        let samples = try Data(contentsOf:resource("Orbital.raw"),options:.mappedIfSafe)
+        samples.withUnsafeBytes { nac.replace(region:MTLRegionMake2D(0,0,1024,1024),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:2048) }
+        let transfer = queue.makeCommandBuffer()!, mip = transfer.makeBlitCommandEncoder()!
+        mip.generateMipmaps(for:nac)
+        mip.endEncoding()
+        transfer.commit()
+        orbital = nac
+        falcon.seatSupports(ground,ground.falconPose,minimumRadius:2.1)
+        alsep.seatSupports(ground,ground.place(V2(-92.2,-50.6),radius:2.35),minimumRadius:0)
     }
 
     func prepare(_ state: FrameState, _ cmd: MTLCommandBuffer) -> (M4,Float) {
@@ -97,7 +111,9 @@ final class Renderer {
             axle.columns.3 = V4(p,1)
             add(wheel,axle * rotate(front*drive.steer*0.308) * rotate(drive.spin,V3(1,0,0)))
         }
-        add(falcon,translate(V3(11,0,20)))
+        add(falcon,ground.falconPose)
+        add(flag,translate(ground.point(V2(5.5,-9.53))))
+        add(alsep,ground.place(V2(-92.2,-50.6),radius:2.35))
         add(basalt,identity,2)
         let pass = MTLRenderPassDescriptor()
         pass.depthAttachment.texture = map
@@ -144,6 +160,7 @@ final class Renderer {
         enc.setFragmentTexture(map,index:0)
         enc.setFragmentTexture(dust,index:1)
         enc.setFragmentTexture(earth,index:2)
+        enc.setFragmentTexture(orbital,index:3)
         enc.setDepthStencilState(test)
         enc.setRenderPipelineState(shade)
         encode(enc)

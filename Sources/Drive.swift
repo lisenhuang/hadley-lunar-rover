@@ -8,16 +8,16 @@ struct Site {
     let name: String
     let point: V2
     static let route = [
-        Site(name: "Elbow Crater", point: V2(0, -31)),
-        Site(name: "Spur Ridge", point: V2(29, -42)),
-        Site(name: "Falcon Base", point: V2(7, 12))
+        Site(name: "Rover Park", point: V2(128.6, 19.7)),
+        Site(name: "ALSEP", point: V2(-92.2, -50.6)),
+        Site(name: "Falcon", point: V2(8.4, -5.3))
     ]
 }
 
 /// Units are metres and seconds. Positive steering turns clockwise from north (-Z).
 struct Drive {
-    var position = V2.zero
-    var heading: Float = 0
+    var position = V2(26,-18)
+    var heading: Float = 1.9229283
     var speed: Float = 0
     var steer: Float = 0
     var spin: Float = 0
@@ -53,13 +53,13 @@ struct Drive {
         heading += ds * 2*tan(0.308*steer)/2.29
         heading = atan2(sin(heading), cos(heading))
         var next = position + forward*ds
-        let base = V2(11,20)
+        let base = V2.zero
         if length(next - base) < 5.55 {
             next = base + normalize(next - base)*5.55
             speed *= 0.3
         }
-        if length(next) > 94 {
-            next = normalize(next)*94
+        if length(next) > 195 {
+            next = normalize(next)*195
             speed *= 0.3
         }
         let move = length(next-position)

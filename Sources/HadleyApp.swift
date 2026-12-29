@@ -334,7 +334,7 @@ struct Dashboard: View {
     var controls: some View {
         VStack(spacing:15) {
             if !game.immersive {
-                Text(length(drive.position)>89 ? "Survey boundary · Reverse to return" : "Drag to steer  •  Tap a gear to keep moving")
+                Text(length(drive.position)>188 ? "Survey boundary · Reverse to return" : "Drag to steer  •  Tap a gear to keep moving")
                     .font(.system(size:17,weight:.medium)).foregroundStyle(.white.opacity(0.92)).shadow(radius:3)
             }
             HStack(spacing:14) {

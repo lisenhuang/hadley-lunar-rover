@@ -38,10 +38,10 @@ float visibility(float3 world, float3 normal, constant Frame& f, depth2d<float> 
     return mix(a,1.,smoothstep(.93,1.,m));
 }
 float3 earthAt(float3 dir, texture2d<float> earth) {
-    float3 center=normalize(float3(.933,.161,.360));
+    float3 center=normalize(float3(-.16773086,.92529829,.34013149));
     float3 right=normalize(cross(center,float3(0,1,0)));
     float3 top=cross(right,center);
-    float2 uv=float2(dot(dir,right),dot(dir,top))/.036;
+    float2 uv=float2(dot(dir,right),dot(dir,top))/.0164847;
     float r=length(uv);
     if (dot(dir,center)<.97 || r>1.28) return 0;
     float3 glow=float3(.12,.30,.56)*exp(-abs(r-1.)*20.);
@@ -51,7 +51,8 @@ float3 earthAt(float3 dir, texture2d<float> earth) {
     float2 mapUV=float2(.625,.5)+float2(.116,-.154)*q.xy;
     float3 c=earth.sample(clampLinear,mapUV,level(1)).rgb;
     c=mix(c,float3(.41,.67,1.),.13+.54*pow(1.-N.z,3.));
-    float lum=dot(N,normalize(float3(-.80,.45,.43)));
+    float3 sunlight=float3(.71086227,.63284582,.30688924);
+    float lum=dot(N,normalize(float3(dot(sunlight,right),dot(sunlight,top),-dot(sunlight,center))));
     return (c*1.24*pow(saturate(lum),.28)+glow)*smoothstep(-.08,.08,lum) + glow*.3;
 }
 struct Sky { float4 p [[position]]; float3 ray; };
@@ -64,15 +65,15 @@ fragment float4 skyFS(Sky in [[stage_in]],texture2d<float> earth [[texture(2)]],
     float3 ray=normalize(in.ray);
     float3 col=float3(.005,.008,.014)+earthAt(ray,earth);
     float d=length(ray-f.sun.xyz);
-    col+=float3(1,.958,.86)*(.033/(d+.015)*.22+1.-smoothstep(.007,.009,d));
+    col+=float3(1,.958,.86)*(.033/(d+.015)*.22+1.-smoothstep(.00435,.00480,d));
     return float4(pow(saturate(col),2.2),1);
 }
-fragment float4 sceneFS(Raster in [[stage_in]],constant Frame& f [[buffer(1)]],depth2d<float> shadow [[texture(0)]], texture2d<float> dust [[texture(1)]]) {
+fragment float4 sceneFS(Raster in [[stage_in]],constant Frame& f [[buffer(1)]],depth2d<float> shadow [[texture(0)]], texture2d<float> dust [[texture(1)]],texture2d<float> orbital [[texture(3)]]) {
     const float3 L=f.sun.xyz;
     const float3 V=normalize(f.eye.xyz-in.world);
     float3 n=normalize(in.normal);
     float2 uv=in.world.xz;
-    float dist=distance(f.eye.xyz,in.world);
+
     float3 albedo=in.color.xyz;
     float metal=in.color.w;
     bool terrain=in.kind==1. || in.kind==3.;
@@ -86,12 +87,18 @@ fragment float4 sceneFS(Raster in [[stage_in]],constant Frame& f [[buffer(1)]],d
         float4 hills=dust.sample(linearRepeat,uv/143.);
         float2 bump=(detail.xy-.5)*.47+(grain.yx-.5)*.29+(mid.xy-.5)*.32+(hills.xy-.5)*.19;
         n=normalize(n+float3(bump.x,0,bump.y));
-        float soil=.533+(detail.z-.5)*.50+(grain.z-.5)*.32+(mid.z-.5)*.40+(hills.z-.5)*.52;
+        // M111578606 ortho is co-registered to the stereo elevation map.
+        // Its broadband samples include their own illumination, so limit contrast.
+        float2 photoCoord=(float2(512.306,511.761)+uv*float2(2.00227,2.00222))/1024.;
+        float dn=orbital.sample(clampLinear,photoCoord).r;
+        float weight=1.-smoothstep(195.,250.,max(abs(uv.x),abs(uv.y)));
+        float reflectance=weight*clamp(dn/260.-1.,-.32,.32);
+        float soil=.505+reflectance*.42+(detail.z-.5)*.42+(grain.z-.5)*.27+(mid.z-.5)*.33+(hills.z-.5)*.22;
         soil*=1.+.11*(grain.w-.5);
-        albedo=float3(1.,.986,.962)*soil;
+        albedo=float3(1.,.989,.968)*soil;
         float2 s=uv-f.center.xz;
         ao*=1.-.56*exp(-dot(s,s)*.92);
-        ao*=1.-.5*exp(-length_squared(uv-float2(11.,20.))*.13);
+        ao*=1.-.5*exp(-length_squared(uv)*.13);
         if (in.kind==3.) {
             float tread=fract(in.color.g*9.+.71*abs(in.color.r));
             albedo*=.61+.26*smoothstep(.18,.45,tread);
@@ -107,9 +114,9 @@ fragment float4 sceneFS(Raster in [[stage_in]],constant Frame& f [[buffer(1)]],d
     if (terrain || in.kind==2.) {
         // Diffuse regolith with a mild opposition surge and sharp airless shadows.
         float phase=pow(max(0.,dot(V,L)),8.);
-        float shade=sqrt(.031+direct*(1.62+.72*phase));
+        float shade=sqrt(.022+direct*(1.55+.59*phase));
         color=albedo*shade*ao;
-        color=mix(color,float3(.32,.32,.34),.105*smoothstep(80.,470.,dist));
+
         if (f.goal.w>0) {
             float ri=abs(distance(uv,f.goal.xz)-3.6);
             color=mix(color,float3(1.,.59,.185),.86*(1.-smoothstep(.04,.095,ri)));

@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "6B475D7EF980F930543C6990"
+               BlueprintIdentifier = "9FAF3A42ACB004C581EDDA2D"
                BuildableName = "Hadley.app"
                BlueprintName = "Hadley"
                ReferencedContainer = "container:Hadley.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6B475D7EF980F930543C6990"
+            BlueprintIdentifier = "9FAF3A42ACB004C581EDDA2D"
             BuildableName = "Hadley.app"
             BlueprintName = "Hadley"
             ReferencedContainer = "container:Hadley.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6B475D7EF980F930543C6990"
+            BlueprintIdentifier = "9FAF3A42ACB004C581EDDA2D"
             BuildableName = "Hadley.app"
             BlueprintName = "Hadley"
             ReferencedContainer = "container:Hadley.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6B475D7EF980F930543C6990"
+            BlueprintIdentifier = "9FAF3A42ACB004C581EDDA2D"
             BuildableName = "Hadley.app"
             BlueprintName = "Hadley"
             ReferencedContainer = "container:Hadley.xcodeproj">
